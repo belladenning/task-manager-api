@@ -109,6 +109,17 @@ userSchema.methods.generateAuthToken = async function(){
     return token;
 }
 
+//customize what user info is sent back
+userSchema.methods.toJSON = function () {
+    let user = this;
+    let userObject = user.toObject();
+
+    delete userObject.password;
+    delete userObject.tokens;
+
+    return userObject;
+}
+
 //statics allows for us to make model function
 userSchema.statics.findByCredentials = async(email, password) => {
 
